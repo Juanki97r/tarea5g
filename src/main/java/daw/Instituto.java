@@ -3,21 +3,24 @@ package daw;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class Instituto {
     
     private String nombre;
-    private HashSet<Alumnos> alumnos;
-    private HashSet<Cursos> cursos;
+    private Set<Alumnos> alumnos;
+    private Set<Cursos> cursos;
     private List<Cursos> cursosPorAlumno;
-    private Map<String,List<Cursos>> matriculacion = new HashMap<>();
+    private Map<String,List<Cursos>> matriculacion;
     
-    public Instituto (String nombre,HashSet<Alumnos> alumnos, HashSet<Cursos> cursos){
+    public Instituto (String nombre,List<Alumnos> alumnos, List<Cursos> cursos){
         this.nombre = nombre;
-        this.alumnos = alumnos;
-        this.cursos = cursos;
+        this.alumnos = new HashSet<>(alumnos);
+        this.cursos = new HashSet<>(cursos);
+        this.matriculacion =new HashMap<>();
     }
     
     //constructor vacio
@@ -43,7 +46,7 @@ public class Instituto {
         this.nombre = nombre;
     }
 
-    public HashSet<Alumnos> getAlumnos() {
+    public Set<Alumnos> getAlumnos() {
         return alumnos;
     }
 
@@ -51,7 +54,7 @@ public class Instituto {
         this.alumnos = alumnos;
     }
 
-    public HashSet<Cursos> getCursos() {
+    public Set<Cursos> getCursos() {
         return cursos;
     }
 
@@ -75,7 +78,50 @@ public class Instituto {
     }
 
     public boolean desmatricular(String idAlumno, Cursos curso){
+        Iterator<Cursos> iterador = cursosPorAlumno.iterator();
+        Cursos cursoref = new Cursos();
+        if (matriculacion.get(idAlumno).contains(curso)) {
+           
+            while(iterador.hasNext()){
+            cursoref = iterador.next();
+            if(cursoref.equals(curso)){
+                iterador.remove();
+                return true;
+            }
+        }
+        }
         
+
+        return false;
     }
 
+    public List<Cursos> listadoCursos(String id){
+        return matriculacion.get(id);
+    }
+
+    public List<Alumnos> listaAlumnosPorCurso(String idCurso){
+        List<Alumnos> listaAlumnos = new ArrayList<>();
+        Cursos cursoRef = new Cursos(idCurso);
+        Alumnos alumnoRef = new Alumnos();
+        
+        
+        for(int i=0; i<matriculacion.size();i++){
+        
+            
+            if(matriculacion.values().contains(cursoRef)){
+            
+           
+        }
+        }
+       
+        
+        return listaAlumnos;
+    }
+
+
+    public Map<Set<Cursos>,Set<Alumnos>> listaCursosYalumnos(){
+        Map<Set<Cursos>,Set<Alumnos>> lista = new HashMap<>();
+        lista.put(cursos, alumnos);
+        return lista;
+    }
 }
