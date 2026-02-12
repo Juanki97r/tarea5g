@@ -6,6 +6,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Set;
 
 public class Instituto {
@@ -62,6 +63,15 @@ public class Instituto {
         this.cursos = cursos;
     }
     
+    
+    public Map<String, List<Cursos>> getMatriculacion() {
+        return matriculacion;
+    }
+
+    public void setMatriculacion(Map<String, List<Cursos>> matriculacion) {
+        this.matriculacion = matriculacion;
+    }
+
     public boolean matricular(String idAlumno, Cursos curso){
        Alumnos refAlumno = new Alumnos(idAlumno);
        setCursosPorAlumno();
@@ -79,6 +89,8 @@ public class Instituto {
 
     public boolean desmatricular(String idAlumno, Cursos curso){
         Iterator<Cursos> iterador = cursosPorAlumno.iterator();
+        /*Iterator es un objeto que nos permite recorrer cualquier
+        tipo de coleccion */
         Cursos cursoref = new Cursos();
         if (matriculacion.get(idAlumno).contains(curso)) {
            
@@ -96,23 +108,23 @@ public class Instituto {
     }
 
     public List<Cursos> listadoCursos(String id){
-        return matriculacion.get(id);
+        return matriculacion.getOrDefault(id, new ArrayList<Cursos>());
     }
 
     public List<Alumnos> listaAlumnosPorCurso(String idCurso){
         List<Alumnos> listaAlumnos = new ArrayList<>();
         Cursos cursoRef = new Cursos(idCurso);
-        Alumnos alumnoRef = new Alumnos();
         
+    
         
-        for(int i=0; i<matriculacion.size();i++){
-        
-            
-            if(matriculacion.values().contains(cursoRef)){
-            
-           
+        for(Map.Entry<String, List<Cursos>> p : matriculacion.entrySet()){
+            //recorro el map de alumnos y matriculas
+            String idAlumno = p.getKey(); //cojo el id del alumno
+
+
         }
-        }
+        
+
        
         
         return listaAlumnos;
@@ -124,4 +136,29 @@ public class Instituto {
         lista.put(cursos, alumnos);
         return lista;
     }
+
+    @Override
+    public String toString() {
+        return "Instituto [nombre=" + nombre + ", matriculacion=" + matriculacion + "]";
+    }
+
+    public Map<String, Integer> totalHorasPorAlumno(Map<String, List<Cursos>> lista){
+        Map<String, Integer> horas = new HashMap<>();
+
+        
+
+
+
+
+
+
+
+
+
+
+
+        return horas; 
+    }
+
+    
 }
